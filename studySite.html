@@ -1,0 +1,1086 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --blush:#FBF2EE;
+  --cream:#FFFCF8;
+  --rose:#C46E82;
+  --rose-deep:#9C4A5E;
+  --gold:#C7A15A;
+  --gold-soft:#E4D2A6;
+  --ink:#3A2E2E;
+  --ink-soft:#7A6660;
+  --line:#EAD8D2;
+  --shadow: 0 10px 30px rgba(156,74,94,0.12);
+}
+
+*{box-sizing:border-box;}
+
+body, .study-tracker-root{
+  margin:0;
+  font-family:'EB Garamond', serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 0%, #fdf6f2 0%, transparent 45%),
+    var(--blush);
+  min-height:100%;
+}
+
+.study-tracker-root{
+  padding:40px 6vw 80px;
+}
+
+h1,h2,h3,.serif-display{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  color:var(--rose-deep);
+  letter-spacing:0.01em;
+}
+
+/* ---------- Header ---------- */
+.st-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:8px;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.st-header .eyebrow{
+  font-family:'EB Garamond', serif;
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:15px;
+  letter-spacing:0.04em;
+  margin:0 0 2px;
+}
+.st-header h1{
+  font-size:44px;
+  margin:0;
+  line-height:1.05;
+}
+.st-header .sub{
+  color:var(--ink-soft);
+  font-size:16px;
+  margin-top:6px;
+}
+.st-header-actions{
+  display:flex;
+  gap:10px;
+}
+.st-shelf-ledge{
+  height:10px;
+  border-radius:3px;
+  background:linear-gradient(90deg, var(--gold-soft), var(--gold) 45%, var(--gold-soft));
+  box-shadow:0 3px 8px rgba(199,161,90,0.35);
+  margin:22px 0 34px;
+}
+
+/* ---------- Back button ---------- */
+.st-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  color:var(--rose-deep);
+  font-family:'EB Garamond', serif;
+  font-style:italic;
+  font-size:16px;
+  background:none;
+  border:none;
+  padding:0 0 18px;
+  transition:opacity 0.15s;
+}
+.st-back:hover{opacity:0.65;}
+
+/* ---------- Category accordion ---------- */
+.st-category{
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:22px;
+}
+.st-category-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  padding:10px 0;
+  user-select:none;
+}
+.st-chevron{
+  font-family:'Cormorant Garamond', serif;
+  color:var(--gold);
+  font-size:20px;
+  transition:transform 0.2s ease;
+  display:inline-block;
+  width:16px;
+}
+.st-category.collapsed .st-chevron{ transform:rotate(-90deg); }
+.st-category-head h2{
+  margin:0;
+  font-size:26px;
+}
+.st-category-count{
+  font-size:13px;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+.st-category-add{
+  margin-left:auto;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--rose-deep);
+  border-radius:20px;
+  padding:5px 16px;
+  font-family:'EB Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  cursor:pointer;
+}
+.st-category-add:hover{border-color:var(--rose);}
+.st-category-remove{
+  background:none;
+  border:none;
+  color:var(--ink-soft);
+  cursor:pointer;
+  font-size:13px;
+  font-style:italic;
+  padding:5px 8px;
+}
+.st-category-remove:hover{color:var(--rose-deep);}
+.st-category-body{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:26px 22px;
+  align-items:end;
+  padding-top:10px;
+  overflow:hidden;
+}
+.st-category.collapsed .st-category-body{ display:none; }
+
+.st-add-category-row{
+  display:flex;
+  justify-content:center;
+  margin:26px 0 10px;
+}
+
+/* ---------- Item tiles (books / folders / videos) ---------- */
+.st-book{
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  animation:st-fadeUp 0.4s ease both;
+}
+@keyframes st-fadeUp{
+  from{opacity:0; transform:translateY(8px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.st-cover{
+  width:100%;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  overflow:hidden;
+  background-size:cover;
+  background-position:center;
+}
+.st-book:hover .st-cover{ transform:translateY(-6px) rotate(-1deg); }
+
+/* Portrait: books */
+.st-cover.st-style-portrait{
+  aspect-ratio:2/3;
+  border-radius:4px 8px 8px 4px;
+  box-shadow: var(--shadow), inset 3px 0 0 rgba(0,0,0,0.08);
+}
+.st-cover.st-style-portrait:hover{ box-shadow:0 16px 30px rgba(156,74,94,0.22), inset 3px 0 0 rgba(0,0,0,0.08); }
+.st-cover.st-style-portrait .st-cover-spine{
+  position:absolute; left:0; top:0; bottom:0; width:6px; background:rgba(0,0,0,0.15);
+}
+
+/* Folder: classes */
+.st-cover.st-style-folder{
+  aspect-ratio:4/3;
+  border-radius:3px 10px 10px 10px;
+  box-shadow:var(--shadow);
+}
+.st-cover.st-style-folder:hover{ box-shadow:0 16px 30px rgba(156,74,94,0.22); }
+.st-cover.st-style-folder::before{
+  content:'';
+  position:absolute;
+  top:-8px; left:0;
+  width:45%;
+  height:12px;
+  background:inherit;
+  border-radius:6px 8px 0 0;
+  filter:brightness(0.92);
+}
+
+/* Landscape: videos */
+.st-cover.st-style-landscape{
+  aspect-ratio:16/9;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+.st-cover.st-style-landscape:hover{ box-shadow:0 16px 30px rgba(156,74,94,0.22); }
+.st-play{
+  position:absolute;
+  width:0; height:0;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+  border-left:15px solid rgba(255,255,255,0.9);
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+.st-cover .st-monogram{
+  font-family:'Cormorant Garamond', serif;
+  font-size:15px;
+  color:#fff;
+  padding:10px 12px;
+  line-height:1.25;
+  font-weight:600;
+  text-shadow:0 1px 3px rgba(0,0,0,0.25);
+}
+
+.st-book-title{
+  margin-top:12px;
+  font-family:'EB Garamond', serif;
+  font-size:15px;
+  color:var(--ink);
+  line-height:1.3;
+}
+.st-book-count{
+  font-size:12px;
+  color:var(--ink-soft);
+  font-style:italic;
+  margin-top:2px;
+}
+
+/* Add tile */
+.st-add-tile .st-cover{
+  background:var(--cream) !important;
+  border:1.5px dashed var(--gold);
+  box-shadow:none !important;
+}
+.st-add-tile .st-plus{
+  font-family:'Cormorant Garamond', serif;
+  font-size:34px;
+  color:var(--gold);
+}
+.st-add-tile .st-book-title{color:var(--rose-deep); font-style:italic;}
+
+/* ---------- Note cards ---------- */
+.st-note-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+  gap:18px;
+}
+.st-note-card{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:20px 20px 16px;
+  cursor:pointer;
+  box-shadow: var(--shadow);
+  transition:transform 0.15s ease, box-shadow 0.15s ease;
+  position:relative;
+}
+.st-note-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 26px rgba(156,74,94,0.16);
+}
+.st-note-card h3{
+  margin:0 0 8px;
+  font-size:21px;
+}
+.st-note-preview{
+  font-size:14px;
+  color:var(--ink-soft);
+  max-height:60px;
+  overflow:hidden;
+  line-height:1.4;
+}
+.st-note-date{
+  font-size:11px;
+  color:var(--gold);
+  font-style:italic;
+  margin-top:10px;
+  letter-spacing:0.02em;
+}
+.st-note-delete{
+  position:absolute;
+  top:12px;
+  right:14px;
+  background:none;
+  border:none;
+  color:var(--ink-soft);
+  cursor:pointer;
+  font-size:15px;
+  opacity:0;
+  transition:opacity 0.15s;
+}
+.st-note-card:hover .st-note-delete{opacity:0.6;}
+.st-note-delete:hover{color:var(--rose-deep); opacity:1;}
+
+.st-add-note-card{
+  background:transparent;
+  border:1.5px dashed var(--gold);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:6px;
+  min-height:110px;
+  cursor:pointer;
+  color:var(--rose-deep);
+  font-style:italic;
+}
+.st-add-note-card:hover{background:rgba(199,161,90,0.06);}
+
+/* ---------- Subject header ---------- */
+.st-subject-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.st-icon-btn{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  border-radius:20px;
+  padding:6px 16px;
+  font-family:'EB Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  cursor:pointer;
+}
+.st-icon-btn:hover{border-color:var(--rose); color:var(--rose-deep);}
+
+/* ---------- Editor ---------- */
+.st-editor-title{
+  width:100%;
+  border:none;
+  background:none;
+  font-family:'Cormorant Garamond', serif;
+  font-size:38px;
+  font-weight:600;
+  color:var(--rose-deep);
+  outline:none;
+  margin-bottom:4px;
+}
+.st-editor-title::placeholder{color:var(--gold-soft);}
+
+.st-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  margin:18px 0 18px;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.st-tool{
+  border:1px solid transparent;
+  background:none;
+  color:var(--ink);
+  width:34px;
+  height:34px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background 0.12s;
+}
+.st-tool:hover{background:rgba(199,110,130,0.1);}
+.st-tool.st-tool-code{font-family:'JetBrains Mono', monospace; font-size:13px;}
+.st-tool-sep{
+  width:1px;
+  height:22px;
+  background:var(--line);
+  margin:0 4px;
+}
+.st-color-input{
+  width:26px;
+  height:26px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  padding:0;
+  cursor:pointer;
+  background:none;
+  overflow:hidden;
+}
+.st-color-input::-webkit-color-swatch-wrapper{padding:0;}
+.st-color-input::-webkit-color-swatch{border:none; border-radius:50%;}
+
+.st-editor-body{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:34px 40px;
+  min-height:420px;
+  box-shadow:var(--shadow);
+  font-size:18px;
+  line-height:1.7;
+  outline:none;
+}
+.st-editor-body:focus{border-color:var(--gold-soft);}
+.st-editor-body ul, .st-editor-body ol{padding-left:24px;}
+.st-editor-body code, .st-editor-body pre{
+  font-family:'JetBrains Mono', monospace;
+  background:#F3E9E2;
+  border-radius:6px;
+  font-size:14.5px;
+}
+.st-editor-body code{padding:2px 6px;}
+.st-editor-body pre{
+  padding:14px 16px;
+  overflow-x:auto;
+  display:block;
+  white-space:pre-wrap;
+}
+
+.st-save-row{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:16px;
+  align-items:center;
+}
+.st-save-status{
+  font-size:13px;
+  font-style:italic;
+  color:var(--gold);
+  margin-right:auto;
+}
+
+/* ---------- Modal ---------- */
+.st-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(58,46,46,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  padding:20px;
+}
+.st-modal{
+  background:var(--cream);
+  border-radius:14px;
+  padding:32px 34px;
+  width:min(420px, 90vw);
+  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  max-height:88vh;
+  overflow-y:auto;
+}
+.st-modal h2{margin:0 0 18px; font-size:26px;}
+.st-field label{
+  display:block;
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-bottom:5px;
+  font-style:italic;
+}
+.st-field{margin-bottom:16px;}
+.st-field input[type=text], .st-field input[type=url], .st-field select{
+  width:100%;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-family:'EB Garamond', serif;
+  font-size:16px;
+  background:#fff;
+  outline:none;
+}
+.st-field select{cursor:pointer;}
+.st-field input:focus, .st-field select:focus{border-color:var(--rose);}
+.st-swatches{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.st-swatch{
+  width:28px;height:28px;
+  border-radius:50%;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+.st-swatch.selected{border-color:var(--ink);}
+.st-style-options{
+  display:flex;
+  gap:10px;
+}
+.st-style-opt{
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 6px;
+  text-align:center;
+  cursor:pointer;
+  font-size:13px;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+.st-style-opt.selected{ border-color:var(--rose); color:var(--rose-deep); background:rgba(196,110,130,0.06); }
+.st-style-opt .st-style-swatch{
+  width:100%;
+  height:34px;
+  border-radius:5px;
+  background:var(--gold-soft);
+  margin-bottom:6px;
+}
+.st-modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:22px;
+}
+.st-btn{
+  font-family:'EB Garamond', serif;
+  font-size:15px;
+  padding:9px 20px;
+  border-radius:20px;
+  cursor:pointer;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink-soft);
+}
+.st-btn-primary{
+  background:var(--rose-deep);
+  border-color:var(--rose-deep);
+  color:#fff;
+}
+.st-btn-primary:hover{background:var(--rose);}
+.st-btn:hover{border-color:var(--rose);}
+
+.st-empty{
+  color:var(--ink-soft);
+  font-style:italic;
+  padding:14px 0 30px;
+}
+
+@media(max-width:600px){
+  .st-header h1{font-size:32px;}
+  .st-editor-body{padding:22px 20px;}
+  .st-editor-title{font-size:28px;}
+}
+</style>
+
+<div class="study-tracker-root" id="stRoot"></div>
+
+<script>
+(function(){
+  const root = document.getElementById('stRoot');
+  const STORAGE_KEY = 'study-tracker-library';
+  const PALETTE = ['#C46E82','#C7A15A','#8A9A6E','#6E8AA0','#A0708A','#B08A5A','#7A8A9A'];
+  const STYLE_LABELS = {portrait:'Book cover', folder:'Folder', landscape:'Video thumbnail'};
+
+  let state = {
+    view: 'library',        // 'library' | 'subject' | 'note'
+    categories: [],
+    subjects: [],
+    activeSubjectId: null,
+    activeNoteId: null,
+    collapsed: {},
+    loaded: false
+  };
+
+  let saveTimer = null;
+
+  function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+
+  function hashColor(str){
+    let h = 0;
+    for(let i=0;i<str.length;i++){ h = str.charCodeAt(i) + ((h<<5)-h); }
+    return PALETTE[Math.abs(h) % PALETTE.length];
+  }
+
+  function monogram(title){
+    return (title||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]?w[0].toUpperCase():'').join('');
+  }
+
+  function formatDate(ts){
+    const d = new Date(ts);
+    return d.toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
+  }
+
+  function defaultCategories(){
+    return [
+      {id:'cat-books', name:'Books', style:'portrait'},
+      {id:'cat-classes', name:'Classes', style:'folder'},
+      {id:'cat-videos', name:'Video Notes', style:'landscape'}
+    ];
+  }
+
+  async function loadData(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, false);
+      if(res && res.value){
+        const parsed = JSON.parse(res.value);
+        state.subjects = parsed.subjects || [];
+        state.categories = (parsed.categories && parsed.categories.length) ? parsed.categories : defaultCategories();
+      } else {
+        state.categories = defaultCategories();
+      }
+    }catch(e){
+      state.categories = defaultCategories();
+      state.subjects = [];
+    }
+    // migrate any older subjects saved before categories existed
+    const fallbackCatId = state.categories[0] ? state.categories[0].id : 'cat-books';
+    const fallbackCat = getCategory(fallbackCatId);
+    state.subjects.forEach(s=>{
+      if(!s.categoryId){
+        s.categoryId = fallbackCatId;
+        s.categoryStyle = fallbackCat ? fallbackCat.style : 'portrait';
+      }
+    });
+    state.loaded = true;
+    render();
+  }
+
+  async function persist(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify({subjects: state.subjects, categories: state.categories}), false);
+    }catch(e){
+      console.error('Save failed', e);
+    }
+  }
+
+  function scheduleSave(statusEl){
+    if(statusEl) statusEl.textContent = 'Saving…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async ()=>{
+      await persist();
+      if(statusEl) statusEl.textContent = 'Saved';
+    }, 500);
+  }
+
+  function getSubject(id){ return state.subjects.find(s=>s.id===id); }
+  function getNote(subject, id){ return subject.notes.find(n=>n.id===id); }
+  function getCategory(id){ return state.categories.find(c=>c.id===id); }
+
+  function goLibrary(){ state.view='library'; state.activeSubjectId=null; state.activeNoteId=null; render(); }
+  function goSubject(id){ state.view='subject'; state.activeSubjectId=id; state.activeNoteId=null; render(); }
+  function goNote(subjectId, noteId){ state.view='note'; state.activeSubjectId=subjectId; state.activeNoteId=noteId; render(); }
+
+  // ---------- Render ----------
+  function render(){
+    if(!state.loaded){
+      root.innerHTML = '<p class="st-empty">Opening your shelf…</p>';
+      return;
+    }
+    if(state.view==='library') return renderLibrary();
+    if(state.view==='subject') return renderSubject();
+    if(state.view==='note') return renderNote();
+  }
+
+  function renderCoverInner(s){
+    if(s.coverUrl) return '';
+    if(s.categoryStyle === 'landscape'){
+      return '<span class="st-play"></span>';
+    }
+    return `<span class="st-monogram">${escapeHtml(monogram(s.title))}</span>`;
+  }
+
+  function renderTile(s){
+    const style = s.categoryStyle || 'portrait';
+    const bg = s.coverUrl ? `background-image:url('${escapeAttr(s.coverUrl)}');` : `background:${s.coverColor || hashColor(s.title)};`;
+    return `<div class="st-book" data-id="${s.id}">
+      <div class="st-cover st-style-${style}" style="${bg}">
+        ${renderCoverInner(s)}
+        ${style==='portrait' ? '<div class="st-cover-spine"></div>' : ''}
+      </div>
+      <div class="st-book-title">${escapeHtml(s.title)}</div>
+      <div class="st-book-count">${s.notes.length} note${s.notes.length===1?'':'s'}</div>
+    </div>`;
+  }
+
+  function renderLibrary(){
+    let html = '';
+    html += '<div class="st-header">';
+    html += '  <div><p class="eyebrow">currently studying</p><h1>Study Area</h1><p class="sub">Expand a shelf, then click a cover to open its notes.</p></div>';
+    html += '</div>';
+    html += '<div class="st-shelf-ledge"></div>';
+
+    if(state.categories.length === 0 && state.subjects.length === 0){
+      html += '<p class="st-empty">Your shelf is empty. Add a category to begin.</p>';
+    }
+
+    state.categories.forEach(cat=>{
+      const items = state.subjects.filter(s=>s.categoryId===cat.id);
+      const isCollapsed = !!state.collapsed[cat.id];
+      html += `<div class="st-category ${isCollapsed?'collapsed':''}" data-cat="${cat.id}">
+        <div class="st-category-head" data-toggle="${cat.id}">
+          <span class="st-chevron">&#9662;</span>
+          <h2>${escapeHtml(cat.name)}</h2>
+          <span class="st-category-count">${items.length} item${items.length===1?'':'s'}</span>
+          <button class="st-category-add" data-addto="${cat.id}">+ Add</button>
+          <button class="st-category-remove" data-removecat="${cat.id}">Remove shelf</button>
+        </div>
+        <div class="st-category-body">`;
+      items.forEach(s=>{ html += renderTile(s); });
+      html += `<div class="st-book st-add-tile" data-addto="${cat.id}">
+          <div class="st-cover st-style-${cat.style}"><span class="st-plus">+</span></div>
+          <div class="st-book-title">Add to ${escapeHtml(cat.name)}</div>
+        </div>`;
+      html += `</div></div>`;
+    });
+
+    html += `<div class="st-add-category-row"><button class="st-icon-btn" id="stAddCategory">+ Add a new shelf (category)</button></div>`;
+
+    root.innerHTML = html;
+
+    document.querySelectorAll('.st-category-head[data-toggle]').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        if(e.target.closest('.st-category-add') || e.target.closest('.st-category-remove')) return;
+        const id = el.dataset.toggle;
+        state.collapsed[id] = !state.collapsed[id];
+        render();
+      });
+    });
+    document.querySelectorAll('.st-book[data-id]').forEach(el=>{
+      el.addEventListener('click', ()=> goSubject(el.dataset.id));
+    });
+    document.querySelectorAll('[data-addto]').forEach(el=>{
+      el.addEventListener('click', (e)=>{ e.stopPropagation(); openAddSubjectModal(el.dataset.addto); });
+    });
+    document.querySelectorAll('.st-category-remove').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const catId = el.dataset.removecat;
+        const cat = getCategory(catId);
+        const count = state.subjects.filter(s=>s.categoryId===catId).length;
+        const msg = count>0 ? `Remove "${cat.name}" and its ${count} item${count===1?'':'s'} (with all notes)?` : `Remove "${cat.name}"?`;
+        if(confirm(msg)){
+          state.subjects = state.subjects.filter(s=>s.categoryId!==catId);
+          state.categories = state.categories.filter(c=>c.id!==catId);
+          persist();
+          render();
+        }
+      });
+    });
+    document.getElementById('stAddCategory').addEventListener('click', openAddCategoryModal);
+  }
+
+  function renderSubject(){
+    const s = getSubject(state.activeSubjectId);
+    if(!s){ goLibrary(); return; }
+    const cat = getCategory(s.categoryId);
+
+    let html = '';
+    html += `<button class="st-back" id="stBack">&larr; My Shelf</button>`;
+    html += '<div class="st-subject-head">';
+    html += `<div><p class="eyebrow">${cat ? escapeHtml(cat.name) : 'notes for'}</p><h1>${escapeHtml(s.title)}</h1></div>`;
+    html += `<button class="st-icon-btn" id="stDeleteSubject">Remove this item</button>`;
+    html += '</div>';
+    html += '<div class="st-shelf-ledge"></div>';
+
+    if(s.notes.length===0){
+      html += '<p class="st-empty">No notes yet for this one.</p>';
+    }
+
+    html += '<div class="st-note-grid" id="stNoteGrid">';
+    s.notes.slice().sort((a,b)=> (b.updatedAt||0)-(a.updatedAt||0)).forEach(n=>{
+      const preview = (n.content||'').replace(/<[^>]+>/g,' ').trim().slice(0,90);
+      html += `<div class="st-note-card" data-id="${n.id}">
+        <button class="st-note-delete" data-id="${n.id}" title="Delete note">&times;</button>
+        <h3>${escapeHtml(n.title || 'Untitled note')}</h3>
+        <div class="st-note-preview">${escapeHtml(preview)}${preview.length>=90?'…':''}</div>
+        <div class="st-note-date">${formatDate(n.updatedAt || n.createdAt)}</div>
+      </div>`;
+    });
+    html += `<div class="st-add-note-card" id="stAddNote"><span style="font-size:26px;">+</span><span>Add note</span></div>`;
+    html += '</div>';
+
+    root.innerHTML = html;
+
+    document.getElementById('stBack').addEventListener('click', goLibrary);
+    document.getElementById('stDeleteSubject').addEventListener('click', ()=>{
+      if(confirm(`Remove "${s.title}" and all its notes?`)){
+        state.subjects = state.subjects.filter(x=>x.id!==s.id);
+        persist();
+        goLibrary();
+      }
+    });
+    document.getElementById('stAddNote').addEventListener('click', ()=>{
+      const note = {id: uid(), title:'', content:'', createdAt: Date.now(), updatedAt: Date.now()};
+      s.notes.push(note);
+      goNote(s.id, note.id);
+    });
+    document.querySelectorAll('#stNoteGrid .st-note-card').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        if(e.target.closest('.st-note-delete')) return;
+        goNote(s.id, el.dataset.id);
+      });
+    });
+    document.querySelectorAll('.st-note-delete').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const nid = btn.dataset.id;
+        const n = getNote(s, nid);
+        if(n && confirm(`Delete note "${n.title || 'Untitled note'}"?`)){
+          s.notes = s.notes.filter(x=>x.id!==nid);
+          persist();
+          renderSubject();
+        }
+      });
+    });
+  }
+
+  function renderNote(){
+    const s = getSubject(state.activeSubjectId);
+    if(!s){ goLibrary(); return; }
+    const n = getNote(s, state.activeNoteId);
+    if(!n){ goSubject(s.id); return; }
+
+    let html = '';
+    html += `<button class="st-back" id="stBackToSubject">&larr; ${escapeHtml(s.title)}</button>`;
+    html += `<input class="st-editor-title" id="stNoteTitle" placeholder="Untitled note" value="${escapeAttr(n.title||'')}" />`;
+
+    html += `<div class="st-toolbar">
+      <button class="st-tool" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button class="st-tool" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button class="st-tool" data-cmd="underline" title="Underline"><u>U</u></button>
+      <div class="st-tool-sep"></div>
+      <button class="st-tool" data-cmd="formatBlock" data-value="H2" title="Heading">H</button>
+      <button class="st-tool" data-cmd="insertUnorderedList" title="Bullet list">&#8226; list</button>
+      <button class="st-tool" data-cmd="insertOrderedList" title="Numbered list">1. list</button>
+      <div class="st-tool-sep"></div>
+      <button class="st-tool st-tool-code" data-cmd="code" title="Code block">&lt;/&gt;</button>
+      <div class="st-tool-sep"></div>
+      <input type="color" class="st-color-input" id="stTextColor" title="Text color" value="#3A2E2E">
+      <input type="color" class="st-color-input" id="stHiliteColor" title="Highlight color" value="#F3E0C7">
+      <div class="st-tool-sep"></div>
+      <button class="st-tool" data-cmd="removeFormat" title="Clear formatting">&#10005;</button>
+    </div>`;
+
+    html += `<div class="st-editor-body" id="stEditorBody" contenteditable="true">${n.content && n.content.trim() ? n.content : '<p></p>'}</div>`;
+    html += `<div class="st-save-row"><span class="st-save-status" id="stSaveStatus">Saved</span></div>`;
+
+    root.innerHTML = html;
+
+    document.getElementById('stBackToSubject').addEventListener('click', ()=>{
+      persist();
+      goSubject(s.id);
+    });
+
+    const titleInput = document.getElementById('stNoteTitle');
+    const statusEl = document.getElementById('stSaveStatus');
+    const body = document.getElementById('stEditorBody');
+
+    titleInput.addEventListener('input', ()=>{
+      n.title = titleInput.value;
+      n.updatedAt = Date.now();
+      scheduleSave(statusEl);
+    });
+
+    body.addEventListener('input', ()=>{
+      n.content = body.innerHTML;
+      n.updatedAt = Date.now();
+      scheduleSave(statusEl);
+    });
+
+    document.querySelectorAll('.st-tool').forEach(btn=>{
+      btn.addEventListener('mousedown', (e)=>{ e.preventDefault(); });
+      btn.addEventListener('click', ()=>{
+        body.focus();
+        const cmd = btn.dataset.cmd;
+        if(cmd === 'code'){
+          wrapSelectionInCode();
+        } else if(cmd === 'formatBlock'){
+          document.execCommand('formatBlock', false, btn.dataset.value);
+        } else {
+          document.execCommand(cmd, false, null);
+        }
+        n.content = body.innerHTML;
+        n.updatedAt = Date.now();
+        scheduleSave(statusEl);
+      });
+    });
+
+    document.getElementById('stTextColor').addEventListener('input', (e)=>{
+      body.focus();
+      document.execCommand('foreColor', false, e.target.value);
+      n.content = body.innerHTML;
+      scheduleSave(statusEl);
+    });
+    document.getElementById('stHiliteColor').addEventListener('input', (e)=>{
+      body.focus();
+      document.execCommand('hiliteColor', false, e.target.value);
+      n.content = body.innerHTML;
+      scheduleSave(statusEl);
+    });
+
+    function wrapSelectionInCode(){
+      const sel = window.getSelection();
+      if(!sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      const selectedText = range.toString();
+      const pre = document.createElement('pre');
+      pre.textContent = selectedText.length ? selectedText : 'code';
+      if(selectedText.length) range.deleteContents();
+      range.insertNode(pre);
+    }
+  }
+
+  // ---------- Add subject modal ----------
+  function openAddSubjectModal(presetCategoryId){
+    const overlay = document.createElement('div');
+    overlay.className = 'st-modal-overlay';
+    const defaultColor = PALETTE[Math.floor(Math.random()*PALETTE.length)];
+
+    const catOptions = state.categories.map(c=>`<option value="${c.id}" ${c.id===presetCategoryId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+
+    overlay.innerHTML = `
+      <div class="st-modal">
+        <h2>Add to your shelf</h2>
+        <div class="st-field">
+          <label>Shelf (category)</label>
+          <select id="stNewCategory">${catOptions}</select>
+        </div>
+        <div class="st-field">
+          <label>Title</label>
+          <input type="text" id="stNewTitle" placeholder="e.g. Deep Work, CSE 120, Spanish" />
+        </div>
+        <div class="st-field">
+          <label>Cover image URL (optional)</label>
+          <input type="url" id="stNewCoverUrl" placeholder="https://…" />
+        </div>
+        <div class="st-field">
+          <label>Or pick a color</label>
+          <div class="st-swatches" id="stSwatches"></div>
+        </div>
+        <div class="st-modal-actions">
+          <button class="st-btn" id="stCancel">Cancel</button>
+          <button class="st-btn st-btn-primary" id="stConfirm">Add</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    let chosenColor = defaultColor;
+    const swatchWrap = overlay.querySelector('#stSwatches');
+    PALETTE.forEach(c=>{
+      const sw = document.createElement('div');
+      sw.className = 'st-swatch' + (c===defaultColor ? ' selected' : '');
+      sw.style.background = c;
+      sw.addEventListener('click', ()=>{
+        chosenColor = c;
+        swatchWrap.querySelectorAll('.st-swatch').forEach(x=>x.classList.remove('selected'));
+        sw.classList.add('selected');
+      });
+      swatchWrap.appendChild(sw);
+    });
+
+    const titleInput = overlay.querySelector('#stNewTitle');
+    titleInput.focus();
+
+    overlay.querySelector('#stCancel').addEventListener('click', ()=> overlay.remove());
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) overlay.remove(); });
+
+    overlay.querySelector('#stConfirm').addEventListener('click', ()=>{
+      const title = titleInput.value.trim();
+      if(!title){ titleInput.focus(); return; }
+      const coverUrl = overlay.querySelector('#stNewCoverUrl').value.trim();
+      const categoryId = overlay.querySelector('#stNewCategory').value;
+      const cat = getCategory(categoryId);
+      const subject = {
+        id: uid(),
+        title,
+        categoryId,
+        categoryStyle: cat ? cat.style : 'portrait',
+        coverUrl: coverUrl || '',
+        coverColor: chosenColor,
+        notes: []
+      };
+      state.subjects.push(subject);
+      persist();
+      overlay.remove();
+      render();
+    });
+
+    titleInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){ overlay.querySelector('#stConfirm').click(); }
+    });
+  }
+
+  // ---------- Add category modal ----------
+  function openAddCategoryModal(){
+    const overlay = document.createElement('div');
+    overlay.className = 'st-modal-overlay';
+    overlay.innerHTML = `
+      <div class="st-modal">
+        <h2>New shelf</h2>
+        <div class="st-field">
+          <label>Category name</label>
+          <input type="text" id="stNewCatName" placeholder="e.g. Podcasts, Research Papers" />
+        </div>
+        <div class="st-field">
+          <label>Display style</label>
+          <div class="st-style-options" id="stStyleOptions">
+            <div class="st-style-opt selected" data-style="portrait"><div class="st-style-swatch" style="border-radius:2px 6px 6px 2px;"></div>Book cover</div>
+            <div class="st-style-opt" data-style="folder"><div class="st-style-swatch" style="border-radius:2px 8px 8px 8px;"></div>Folder</div>
+            <div class="st-style-opt" data-style="landscape"><div class="st-style-swatch" style="border-radius:5px; aspect-ratio:16/9; height:auto;"></div>Video</div>
+          </div>
+        </div>
+        <div class="st-modal-actions">
+          <button class="st-btn" id="stCancelCat">Cancel</button>
+          <button class="st-btn st-btn-primary" id="stConfirmCat">Add shelf</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    let chosenStyle = 'portrait';
+    const opts = overlay.querySelectorAll('.st-style-opt');
+    opts.forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        chosenStyle = opt.dataset.style;
+        opts.forEach(o=>o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+
+    const nameInput = overlay.querySelector('#stNewCatName');
+    nameInput.focus();
+
+    overlay.querySelector('#stCancelCat').addEventListener('click', ()=> overlay.remove());
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) overlay.remove(); });
+
+    overlay.querySelector('#stConfirmCat').addEventListener('click', ()=>{
+      const name = nameInput.value.trim();
+      if(!name){ nameInput.focus(); return; }
+      state.categories.push({id: uid(), name, style: chosenStyle});
+      persist();
+      overlay.remove();
+      render();
+    });
+
+    nameInput.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){ overlay.querySelector('#stConfirmCat').click(); }
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function escapeAttr(str){ return escapeHtml(str); }
+
+  loadData();
+})();
+</script>
